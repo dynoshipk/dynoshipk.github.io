@@ -4,19 +4,19 @@ let cart=JSON.parse(localStorage.getItem("dynoshi_cart")||"[]");
 function save(){localStorage.setItem("dynoshi_cart",JSON.stringify(cart));renderCart()}
 function cartTotalQty(){return cart.reduce((a,i)=>a+i.qty,0)}
 function cartTotal(){return cart.reduce((a,i)=>a+i.qty*PRODUCTS[i.slug].price,0)}
-function addToCart(slug,size,qty){const f=cart.find(i=>i.slug===slug&&i.size===size);if(f)f.qty+=qty;else cart.push({slug,size,qty});save();openCart()}
+function addToCart(slug,size,qty){qty=Math.max(1,Math.min(10,qty||1));const f=cart.find(i=>i.slug===slug&&i.size===size);if(f)f.qty=Math.min(10,f.qty+qty);else cart.push({slug,size,qty});save();openCart()}
 function quickAdd(slug){addToCart(slug,"M",1)}
 function curSize(){const s=document.querySelector(".size.sel");return s?s.dataset.size:"M"}
 function curQty(){const q=document.getElementById("qty");return q?parseInt(q.textContent):1}
 function addCurrent(slug){addToCart(slug,curSize(),curQty())}
 function buyNow(slug){const p=PRODUCTS[slug];const msg=`Assalamualaikum! I want to order from DYNOSHI:\n\n• ${p.name} — Size ${curSize()} × ${curQty()} = Rs ${(p.price*curQty()).toLocaleString()}\n\nTotal: Rs ${(p.price*curQty()).toLocaleString()} (COD)\nName:\nCity:\nAddress:`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
-function chQty(d){const q=document.getElementById("qty");q.textContent=Math.max(1,Math.min(10,parseInt(q.textContent)+d))}
-function setQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);save()}
+function chQty(d){const q=document.getElementById("qty");if(!q)return;const v=Math.max(1,Math.min(10,(parseInt(q.textContent)||1)+d));q.textContent=v;const t=document.getElementById("qtyTotal");if(t)t.textContent="Rs "+(1999*v).toLocaleString();const m=document.getElementById("qtyMinus"),p=document.getElementById("qtyPlus");if(m)m.disabled=v<=1;if(p)p.disabled=v>=10}
+function setQty(i,d){if(!cart[i])return;cart[i].qty=Math.max(1,Math.min(10,cart[i].qty+d));save()}
 function removeItem(i){cart.splice(i,1);save()}
 function renderCart(){document.getElementById("cartCount").textContent=cartTotalQty();
  const box=document.getElementById("cartItems");
  if(!cart.length){box.innerHTML='<p class="cempty">Your cart is empty.<br><a href="/shop/">Shop the drop →</a></p>'}
- else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img src="${p.img}" alt=""><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button onclick="setQty(${idx},-1)">−</button>${i.qty}<button onclick="setQty(${idx},1)">+</button><button class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
+ else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img src="${p.img}" alt=""><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button type="button" onclick="setQty(${idx},-1)" aria-label="Decrease quantity" ${i.qty<=1?"disabled":""}>−</button><span class="cqtyval" aria-live="polite">${i.qty}</span><button type="button" onclick="setQty(${idx},1)" aria-label="Increase quantity" ${i.qty>=10?"disabled":""}>+</button><span class="cline">Rs ${(p.price*i.qty).toLocaleString()}</span><button type="button" class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
  document.getElementById("cartTotal").textContent="Rs "+cartTotal().toLocaleString()}
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show")}
 function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show")}
@@ -47,6 +47,8 @@ chips.forEach(c=>c.onclick=()=>{if(new URLSearchParams(location.search).get("q")
 if(chips.length){const params=new URLSearchParams(location.search);const q=params.get("q"),series=params.get("series");
  if(q&&q.trim())applySearch(q);
  else applyFilter(series&&[...chips].some(c=>c.dataset.filter===series)?series:"All")}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const revealEls=[...document.querySelectorAll(".reveal")];
+revealEls.forEach((el,i)=>{el.style.setProperty("--d",((i%8)*65)+"ms")});
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){revealEls.forEach(el=>el.classList.add("in"))}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -4% 0px"});revealEls.forEach(el=>io.observe(el))}
 renderCart();
