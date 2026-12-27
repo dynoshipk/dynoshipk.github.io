@@ -261,3 +261,13 @@ footer{background:rgba(10,10,14,.55);backdrop-filter:blur(16px) saturate(150%);-
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+
+/* ===== Slim scrolling topbar (2026-12-27) ===== */
+.topbar{height:29px;padding:5px 0;overflow:hidden;display:flex;align-items:center;font-size:.62rem;line-height:1.2;letter-spacing:.14em;white-space:nowrap}
+.topbar-track{display:flex;width:max-content;flex:none;animation:topbar-scroll 22s linear infinite;will-change:transform}
+.topbar-track span{flex:none}
+.topbar:hover .topbar-track{animation-play-state:paused}
+@keyframes topbar-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .topbar-track{animation:none!important;transform:none!important}
+}
