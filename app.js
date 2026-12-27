@@ -97,5 +97,41 @@ if(!REDUCED){
 function copyLink(btn,url){const done=()=>{const old=btn.textContent;btn.textContent="Copied ✓";btn.classList.add("copied");setTimeout(()=>{btn.textContent=old;btn.classList.remove("copied")},1800)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{window.prompt("Copy this link:",url)})}
  else{const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(_){window.prompt("Copy this link:",url)}t.remove()}}
+/* Hero poster carousel: auto 4s, dots, arrows, swipe, seamless loop */
+(function(){
+ const root=document.getElementById("heroCarousel");if(!root)return;
+ const track=document.getElementById("hcarTrack"),dotsBox=document.getElementById("hcarDots");
+ const slides=[...track.children],N=slides.length;if(N<2)return;
+ const clone=slides[0].cloneNode(true);clone.setAttribute("aria-hidden","true");
+ clone.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1);track.appendChild(clone);
+ let i=0,timer=null,paused=false,startX=null,swiped=false;
+ const dots=slides.map((_,k)=>{const d=document.createElement("button");d.type="button";d.className="hcar-dot";
+  d.setAttribute("aria-label","Go to poster "+(k+1)+" of "+N);d.onclick=()=>{go(k);restart()};dotsBox.appendChild(d);return d});
+ function paint(){dots.forEach((d,k)=>{d.classList.toggle("on",k===i%N);d.setAttribute("aria-current",k===i%N?"true":"false")});
+  slides.forEach((sl,k)=>{const on=k===i%N;sl.setAttribute("aria-hidden",on?"false":"true");
+   sl.querySelectorAll("a,button").forEach(a=>a.tabIndex=on?0:-1)})}
+ function go(k,anim=true){i=k;track.style.transition=anim&&!REDUCED?"transform .65s cubic-bezier(.22,.8,.24,1)":"none";
+  track.style.transform="translateX(-"+(i*100)+"%)";paint()}
+ function next(){if(i>=N)return;go(i+1);
+  if(i===N)setTimeout(()=>go(0,false),REDUCED?0:680)}
+ function prev(){if(i===0){go(N,false);requestAnimationFrame(()=>requestAnimationFrame(()=>go(N-1)))}else go(i-1)}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();if(REDUCED||paused||document.hidden)return;timer=setInterval(next,4000)}
+ function restart(){start()}
+ document.getElementById("hcarNext").onclick=()=>{next();restart()};
+ document.getElementById("hcarPrev").onclick=()=>{prev();restart()};
+ root.addEventListener("pointerenter",()=>{paused=true;stop()});
+ root.addEventListener("pointerleave",()=>{paused=false;start()});
+ root.addEventListener("focusin",()=>{paused=true;stop()});
+ root.addEventListener("focusout",()=>{paused=false;start()});
+ document.addEventListener("visibilitychange",start);
+ root.addEventListener("pointerdown",e=>{startX=e.clientX;swiped=false;paused=true;stop()},{passive:true});
+ root.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;
+  if(Math.abs(dx)>42){swiped=true;dx<0?next():prev()}paused=false;start()},{passive:true});
+ root.addEventListener("pointercancel",()=>{startX=null;paused=false;start()},{passive:true});
+ root.addEventListener("click",e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
+ root.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){next();restart()}if(e.key==="ArrowLeft"){prev();restart()}});
+ go(0,false);start();
+})();
 renderCart();
 

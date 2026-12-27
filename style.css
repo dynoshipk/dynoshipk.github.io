@@ -863,3 +863,71 @@ footer{padding-bottom:104px}
 .bhot-cod{left:24.6%;top:60.5%;width:11.2%;height:20%}
 .bhot-shop{left:2.8%;top:82.5%;width:22.2%;height:12.5%;border-radius:999px}
 @media(prefers-reduced-motion:reduce){.bhot{transition:none}.bhot:active{transform:none}}
+
+/* ===== Hero poster carousel, full width (2026-12-28) =====
+   Owner: bubbles removed, banner edge-to-edge full width, collection
+   posters auto-scroll in the same spot. Slide ratio stays 1200/630
+   at every width so banner hotspots stay aligned. */
+.hero.hero-banner-sec{padding:0}
+.herocarousel{position:relative;width:100%;max-width:none;margin:0;overflow:hidden;
+ border-top:1px solid rgba(240,196,76,.34);border-bottom:1px solid rgba(240,196,76,.34);
+ background:#070709;touch-action:pan-y}
+.hcar-track{display:flex;width:100%;will-change:transform}
+.hcar-slide{position:relative;flex:0 0 100%;width:100%;aspect-ratio:1200/630;overflow:hidden}
+.hcar-slide.herobanner{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}
+.hcar-slide.herobanner img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center}
+a.hcar-poster{display:block;text-decoration:none;color:var(--ink)}
+.hcar-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;
+ transform:scale(1.02);transition:transform 6s ease}
+.hcar-poster:hover img{transform:scale(1.07)}
+.hcar-shade{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(5,5,8,.82) 0%,rgba(5,5,8,.45) 42%,transparent 72%),
+ linear-gradient(0deg,rgba(5,5,8,.78),transparent 46%)}
+.hcar-caption{position:absolute;left:max(20px,4vw);bottom:9%;z-index:2;display:flex;flex-direction:column;gap:6px;
+ max-width:min(680px,86%);padding:18px 22px;border-radius:20px;
+ background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+ border:1px solid rgba(240,196,76,.38);
+ backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.45)}
+.hcar-kicker{font-size:.68rem;font-weight:800;letter-spacing:.24em;color:var(--gold2)}
+.hcar-title{font-family:Anton,Impact,sans-serif;font-size:clamp(1.55rem,4.6vw,3.4rem);line-height:1;letter-spacing:.01em}
+.hcar-title em{font-style:normal;color:var(--gold2)}
+.hcar-sub{font-size:clamp(.78rem,1.6vw,.98rem);font-weight:600;color:rgba(246,242,233,.88)}
+.hcar-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.7rem;line-height:1;color:var(--ink);
+ background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+ border:1px solid rgba(240,196,76,.42);
+ backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.42);
+ transition:transform .2s,background .2s,color .2s}
+.hcar-arrow:hover,.hcar-arrow:focus-visible{background:linear-gradient(120deg,#ffe58a,var(--gold2) 55%,var(--gold));color:#1a1204;outline:none}
+.hcar-arrow:active{transform:translateY(-50%) scale(.92,.88)}
+.hcar-prev{left:14px}.hcar-next{right:14px}
+.hcar-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;
+ display:flex;gap:8px;padding:8px 12px;border-radius:999px;
+ background:rgba(7,7,9,.42);border:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hcar-dot{width:9px;height:9px;padding:0;border-radius:999px;border:0;cursor:pointer;
+ background:rgba(246,242,233,.42);transition:width .3s,background .3s}
+.hcar-dot.on{width:26px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.hcar-dot:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.hero-under{padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
+@media(max-width:640px){
+ .hero.hero-banner-sec{padding:0}
+ .herocarousel{border-radius:0}
+ .hcar-caption{left:12px;bottom:15%;padding:11px 14px;border-radius:16px;gap:3px}
+ .hcar-kicker{font-size:.56rem}
+ .hcar-sub{display:none}
+ .hcar-arrow{width:36px;height:36px;font-size:1.35rem}
+ .hcar-prev{left:8px}.hcar-next{right:8px}
+ .hcar-dots{bottom:9px;padding:6px 9px;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hcar-track{transition:none!important}
+ .hcar-poster img,.hcar-arrow,.hcar-dot{transition:none}
+ .hcar-poster:hover img{transform:scale(1.02)}
+}
+.hcar-contain{background:radial-gradient(900px 520px at 72% 40%,rgba(45,212,191,.20),transparent 62%),linear-gradient(120deg,#062a30,#070709 70%)}
+.hcar-contain img{object-fit:contain;object-position:72% center;transform:none}
+.hcar-contain:hover img{transform:scale(1.02)}
+@media(max-width:640px){.hcar-contain img{object-position:82% center}}
