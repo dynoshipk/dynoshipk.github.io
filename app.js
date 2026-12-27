@@ -4,7 +4,8 @@ let cart=JSON.parse(localStorage.getItem("dynoshi_cart")||"[]");
 function save(){localStorage.setItem("dynoshi_cart",JSON.stringify(cart));renderCart()}
 function cartTotalQty(){return cart.reduce((a,i)=>a+i.qty,0)}
 function cartTotal(){return cart.reduce((a,i)=>a+i.qty*PRODUCTS[i.slug].price,0)}
-function addToCart(slug,size,qty){qty=Math.max(1,Math.min(10,qty||1));const f=cart.find(i=>i.slug===slug&&i.size===size);if(f)f.qty=Math.min(10,f.qty+qty);else cart.push({slug,size,qty});save();openCart()}
+function bounceBadge(){const b=document.getElementById("cartCount");if(!b)return;b.classList.remove("bounce");void b.offsetWidth;b.classList.add("bounce")}
+function addToCart(slug,size,qty){qty=Math.max(1,Math.min(10,qty||1));const f=cart.find(i=>i.slug===slug&&i.size===size);if(f)f.qty=Math.min(10,f.qty+qty);else cart.push({slug,size,qty});save();bounceBadge();openCart()}
 function quickAdd(slug){addToCart(slug,"M",1)}
 function curSize(){const s=document.querySelector(".size.sel");return s?s.dataset.size:"M"}
 function curQty(){const q=document.getElementById("qty");return q?parseInt(q.textContent):1}
@@ -25,7 +26,7 @@ function checkoutWA(){if(!cart.length){alert("Your cart is empty.");return}
  const msg=`Assalamualaikum! I want to order from DYNOSHI:\n\n${lines.join("\n")}\n\nTotal: Rs ${cartTotal().toLocaleString()} (COD)\nName:\nCity:\nAddress:`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
 document.querySelectorAll(".size").forEach(b=>b.onclick=()=>{document.querySelectorAll(".size").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
-function toggleMenu(){const nav=document.getElementById("mainNav"),btn=document.getElementById("menuBtn");const open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close menu":"Open menu")}
+function toggleMenu(){const nav=document.getElementById("mainNav"),btn=document.getElementById("menuBtn");const open=nav.classList.toggle("open");btn.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close menu":"Open menu")}
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNav");if(nav.classList.contains("open"))toggleMenu()}));
 function toggleSearch(){const bar=document.getElementById("searchBar"),btn=document.getElementById("searchBtn");const open=bar.hidden;bar.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)document.getElementById("searchInput").focus()}
 const chips=document.querySelectorAll(".chip");
@@ -51,4 +52,46 @@ const revealEls=[...document.querySelectorAll(".reveal")];
 revealEls.forEach((el,i)=>{el.style.setProperty("--d",((i%8)*65)+"ms")});
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){revealEls.forEach(el=>el.classList.add("in"))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -4% 0px"});revealEls.forEach(el=>io.observe(el))}
+
+const REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* skeleton shimmer until image load */
+document.querySelectorAll(".skel-img").forEach(img=>{const done=()=>{img.classList.add("loaded");const w=img.closest(".skel");if(w)w.classList.add("loaded")};
+ if(img.complete&&img.naturalWidth)done();else{img.addEventListener("load",done,{once:true});img.addEventListener("error",done,{once:true})}});
+setTimeout(()=>document.querySelectorAll(".skel,.skel-img").forEach(el=>el.classList.add("loaded")),2600);
+/* 3D tilt + spotlight (fine pointers only) */
+if(!REDUCED&&window.matchMedia("(pointer:fine)").matches){
+ document.querySelectorAll(".card,.col,.ccard,.whyitem,.stat").forEach(el=>{
+  let raf=0;
+  el.addEventListener("pointermove",e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty("--mx",(x*100)+"%");el.style.setProperty("--my",(y*100)+"%");
+   el.style.setProperty("--ry",((x-.5)*7).toFixed(2)+"deg");el.style.setProperty("--rx",((.5-y)*7).toFixed(2)+"deg");
+   el.classList.add("tilting")})});
+  el.addEventListener("pointerleave",()=>{el.classList.remove("tilting");el.style.removeProperty("--rx");el.style.removeProperty("--ry")});
+ });
+}
+/* subtle parallax (rAF, transform only) */
+if(!REDUCED){
+ const px=[...document.querySelectorAll("[data-parallax]")];let ticking=false;
+ const run=()=>{ticking=false;const vh=window.innerHeight;
+  px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+   const f=parseFloat(el.dataset.parallax)||0.04;const off=(r.top+r.height/2-vh/2)*-f;
+   el.style.setProperty("--py",off.toFixed(1)+"px")})};
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}},{passive:true});
+ run();
+}
+/* page transitions for internal links only */
+if(!REDUCED){
+ document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");if(!a)return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+  if(a.target==="_blank"||a.hasAttribute("download"))return;
+  let u;try{u=new URL(a.href,location.href)}catch(_){return}
+  if(u.origin!==location.origin)return;
+  if(u.pathname===location.pathname&&u.search===location.search)return;
+  e.preventDefault();document.body.classList.add("leaving");
+  setTimeout(()=>{location.href=u.href},210);
+ });
+}
 renderCart();
+
