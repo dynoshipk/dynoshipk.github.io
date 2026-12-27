@@ -749,3 +749,16 @@ img,video,svg,iframe{max-width:100%}
  .wafloat,.wafloat::after{animation:none!important}
  .wafloat:hover,.wafloat:active{transform:none}
 }
+
+/* ===== WhatsApp pin fix (2026-12-28): corner mein fixed pin ===== */
+/* Page transition sirf opacity — body transform fixed elements ko tod deta tha */
+body{animation:pageInFade .45s ease both;transform:none!important;filter:none!important;will-change:auto!important}
+body.leaving{opacity:0;transform:none!important;transition:opacity .21s ease}
+@keyframes pageInFade{from{opacity:0}to{opacity:1}}
+html{transform:none!important;filter:none!important;will-change:auto!important}
+.wafloat{position:fixed!important;right:calc(18px + env(safe-area-inset-right,0px))!important;
+ bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;left:auto!important;top:auto!important;
+ margin:0!important;z-index:80!important;animation:waPulse 2.8s ease-out infinite}
+@media(max-width:640px){.wafloat{right:calc(14px + env(safe-area-inset-right,0px))!important;
+ bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
+@media(prefers-reduced-motion:reduce){.wafloat{animation:none!important}}
