@@ -94,5 +94,8 @@ if(!REDUCED){
   setTimeout(()=>{location.href=u.href},210);
  });
 }
+function copyLink(btn,url){const done=()=>{const old=btn.textContent;btn.textContent="Copied ✓";btn.classList.add("copied");setTimeout(()=>{btn.textContent=old;btn.classList.remove("copied")},1800)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{window.prompt("Copy this link:",url)})}
+ else{const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(_){window.prompt("Copy this link:",url)}t.remove()}}
 renderCart();
 
