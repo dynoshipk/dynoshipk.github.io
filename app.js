@@ -25,12 +25,28 @@ function checkoutWA(){if(!cart.length){alert("Your cart is empty.");return}
  const msg=`Assalamualaikum! I want to order from DYNOSHI:\n\n${lines.join("\n")}\n\nTotal: Rs ${cartTotal().toLocaleString()} (COD)\nName:\nCity:\nAddress:`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
 document.querySelectorAll(".size").forEach(b=>b.onclick=()=>{document.querySelectorAll(".size").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
+function toggleMenu(){const nav=document.getElementById("mainNav"),btn=document.getElementById("menuBtn");const open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close menu":"Open menu")}
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNav");if(nav.classList.contains("open"))toggleMenu()}));
+function toggleSearch(){const bar=document.getElementById("searchBar"),btn=document.getElementById("searchBtn");const open=bar.hidden;bar.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)document.getElementById("searchInput").focus()}
 const chips=document.querySelectorAll(".chip");
-function applyFilter(f){let n=0;document.querySelectorAll("#shopGrid .card").forEach(c=>{const show=f==="All"||c.dataset.series===f;c.style.display=show?"":"none";if(show)n++});
- chips.forEach(c=>c.classList.toggle("sel",c.dataset.filter===f));
- const sc=document.getElementById("shopCount");if(sc)sc.textContent=n+" design"+(n===1?"":"s")+(f==="All"?"":" — "+f)}
-chips.forEach(c=>c.onclick=()=>applyFilter(c.dataset.filter));
-if(chips.length){const q=new URLSearchParams(location.search).get("series");applyFilter(q&&[...chips].some(c=>c.dataset.filter===q)?q:"All")}
+function shopCards(){return document.querySelectorAll("#shopGrid .card")}
+function setCount(n,label){const sc=document.getElementById("shopCount");if(sc)sc.textContent=n+" design"+(n===1?"":"s")+label;
+ const nr=document.getElementById("noResults");if(nr)nr.hidden=n>0}
+function hideSearchBar(){const sr=document.getElementById("searchResults");if(sr)sr.hidden=true}
+function applyFilter(f){let n=0;shopCards().forEach(c=>{const show=f==="All"||c.dataset.series===f;c.style.display=show?"":"none";if(show)n++});
+ chips.forEach(c=>c.classList.toggle("sel",c.dataset.filter===f));hideSearchBar();
+ setCount(n,f==="All"?"":" — "+f)}
+function applySearch(q){const term=q.trim().toLowerCase();let n=0;
+ shopCards().forEach(c=>{const show=(c.dataset.search||"").includes(term);c.style.display=show?"":"none";if(show)n++});
+ chips.forEach(c=>c.classList.remove("sel"));
+ const sr=document.getElementById("searchResults");if(sr){sr.hidden=false;
+  document.getElementById("searchResultsText").textContent='Results for "'+q.trim()+'"';}
+ setCount(n,' matching "'+q.trim()+'"')}
+function clearSearch(){history.replaceState(null,"","/shop/");applyFilter("All")}
+chips.forEach(c=>c.onclick=()=>{if(new URLSearchParams(location.search).get("q"))history.replaceState(null,"","/shop/");applyFilter(c.dataset.filter)});
+if(chips.length){const params=new URLSearchParams(location.search);const q=params.get("q"),series=params.get("series");
+ if(q&&q.trim())applySearch(q);
+ else applyFilter(series&&[...chips].some(c=>c.dataset.filter===series)?series:"All")}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.08});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 renderCart();

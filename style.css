@@ -158,3 +158,33 @@ footer{background:#060609;border-top:1px solid var(--line);margin-top:40px}
 }
 
 .brand{display:inline-flex;align-items:center;gap:.45rem}.brandicon{height:38px;width:auto}.footlockup{width:190px;max-width:80%;height:auto;margin-bottom:.6rem}.brandlockup{object-fit:contain!important;background:#0f0f12;padding:1.2rem}
+
+/* header menu + search */
+.nav{flex-wrap:wrap}
+.searchbtn{display:inline-flex;align-items:center;gap:7px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.92rem}
+.searchbtn:hover{border-color:var(--red2);color:var(--red2)}
+.menubtn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;width:44px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menubtn span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px}
+.searchbar{flex:1 1 100%;display:flex;gap:10px;padding-top:14px}
+.searchbar[hidden]{display:none}
+.searchbar input{flex:1;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-family:inherit;font-size:.95rem;outline:none}
+.searchbar input:focus{border-color:var(--red2)}
+.searchbar .btn{padding:12px 24px}
+.searchresults{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:26px;font-weight:800}
+.searchresults[hidden]{display:none}
+.noresults{text-align:center;color:var(--mut);font-weight:600;padding:30px 0 10px}
+.noresults a{color:var(--gold);font-weight:800}
+@media(max-width:860px){
+ .nav{gap:8px;padding:12px 14px}
+ .brand{font-size:1.15rem;gap:.35rem}
+ .brandicon{height:28px}
+ .searchbtn{margin-left:auto;padding:9px 11px}
+ .searchbtn span{display:none}
+ .cartbtn{margin-left:0;padding:8px 11px;font-size:.88rem}
+ .menubtn{display:inline-flex;width:42px;height:40px}
+ .nav nav.mainnav{display:none;flex:1 1 100%;order:5;flex-direction:column;gap:0;margin-left:0;padding:8px 0 4px;border-top:1px solid var(--line)}
+ .nav nav.mainnav.open{display:flex}
+ .nav nav.mainnav a{padding:12px 6px;font-size:1.02rem;border-bottom:1px solid var(--line)}
+ .nav nav.mainnav a:last-child{border-bottom:0}
+ .searchbar{order:6}
+}
