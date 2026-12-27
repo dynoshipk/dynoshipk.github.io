@@ -639,3 +639,59 @@ img,video,svg,iframe{max-width:100%}
  .fgrid{grid-template-columns:minmax(0,1fr)}
  .brand{font-size:1.05rem}
 }
+
+/* ===== Menu premium + collection blur fix (2026-12-28) ===== */
+/* Collection cards: image clear, glass blur sirf bottom caption strip par */
+.col img{opacity:1!important;filter:none!important}
+.col.skel::after{display:none!important}
+.col::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,transparent,rgba(5,5,8,.38) 46%,rgba(5,5,8,.88))}
+.col::before{z-index:2}
+.col div{z-index:3;padding:30px 18px 16px;background:linear-gradient(180deg,transparent,rgba(8,8,11,.46) 42%,rgba(8,8,11,.72));
+ backdrop-filter:blur(7px) saturate(140%);-webkit-backdrop-filter:blur(7px) saturate(140%);
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+.col h3{text-shadow:0 2px 14px rgba(0,0,0,.75);line-height:1.08}
+.col span{display:inline-block;margin-top:5px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+/* Mobile menu: premium glass-gold panel */
+@media(max-width:860px){
+ .nav nav.mainnav{position:relative;gap:9px;margin-top:12px;padding:14px;border-radius:22px;
+  background:linear-gradient(155deg,rgba(240,196,76,.13),rgba(255,255,255,.055) 38%,rgba(12,12,17,.72));
+  backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%);
+  border:1px solid rgba(240,196,76,.28);
+  box-shadow:0 28px 64px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -20px 36px rgba(0,0,0,.28)}
+ .nav nav.mainnav::before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+ .nav nav.mainnav a{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:16px;
+  font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.06rem;letter-spacing:.02em;color:var(--ink);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.26);
+  transition:transform .28s cubic-bezier(.2,.9,.25,1),background .28s,color .28s,border-color .28s}
+ .nav nav.mainnav a:last-child{border-bottom:1px solid rgba(255,255,255,.10)}
+ .nav nav.mainnav a::before{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:12px;
+  font-size:1.05rem;color:var(--gold2);background:rgba(217,165,33,.13);border:1px solid rgba(240,196,76,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:background .28s,color .28s,transform .28s}
+ .nav nav.mainnav a:nth-child(1)::before{content:"⌂"}
+ .nav nav.mainnav a:nth-child(2)::before{content:"◈"}
+ .nav nav.mainnav a:nth-child(3)::before{content:"✦"}
+ .nav nav.mainnav a:nth-child(4)::before{content:"◎"}
+ .nav nav.mainnav a:nth-child(5)::before{content:"?"}
+ .nav nav.mainnav a:nth-child(6)::before{content:"✉"}
+ .nav nav.mainnav a::after{content:"→";display:block;margin-left:auto;font-weight:800;color:var(--gold2);
+  transition:transform .28s cubic-bezier(.2,.9,.25,1),color .28s}
+ .nav nav.mainnav a:hover,.nav nav.mainnav a:focus-visible,.nav nav.mainnav a:active{
+  transform:translateX(6px);color:#1a1204;border-color:transparent;outline:none;
+  background:linear-gradient(120deg,#ffe58a,var(--gold2) 55%,var(--gold));
+  box-shadow:0 14px 32px rgba(217,165,33,.30),inset 0 1px 0 rgba(255,255,255,.55)}
+ .nav nav.mainnav a:hover::before,.nav nav.mainnav a:focus-visible::before,.nav nav.mainnav a:active::before{
+  color:#1a1204;background:rgba(26,18,4,.13);border-color:rgba(26,18,4,.22);transform:scale(1.07)}
+ .nav nav.mainnav a:hover::after,.nav nav.mainnav a:focus-visible::after,.nav nav.mainnav a:active::after{
+  color:#1a1204;transform:translateX(4px)}
+ .nav nav.mainnav.open a{animation:menuRowIn .48s cubic-bezier(.2,.9,.25,1) both}
+ .nav nav.mainnav.open a:nth-child(2){animation-delay:.05s}
+ .nav nav.mainnav.open a:nth-child(3){animation-delay:.10s}
+ .nav nav.mainnav.open a:nth-child(4){animation-delay:.15s}
+ .nav nav.mainnav.open a:nth-child(5){animation-delay:.20s}
+ .nav nav.mainnav.open a:nth-child(6){animation-delay:.25s}
+}
+@keyframes menuRowIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
