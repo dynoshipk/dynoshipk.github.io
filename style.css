@@ -591,3 +591,51 @@ body.leaving{opacity:0;transform:translateY(10px) scale(.995);transition:opacity
  .herovisual .heroimg,.pimg img{transform:none}
  .card.tilting,.ccard.tilting,.whyitem.tilting,.stat.tilting,.col.tilting{transform:none}
 }
+
+/* ===== Horizontal overflow lock (2026-12-28) ===== */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{position:relative;width:100%}
+section,header,footer,.wrap,.nav,.topbar,.marquee{max-width:100%}
+.ambient{width:100%;height:100%;max-width:100%;overflow:hidden;overflow:clip;contain:paint}
+.topbar,.marquee{width:100%;overflow:hidden;overflow:clip;contain:paint}
+img,video,svg,iframe{max-width:100%}
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.herotext{min-width:0;padding-left:max(24px,calc((100% - 1240px)/2))}
+.banner>div{padding-inline:max(24px,calc((100% - 1240px)/2))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.whygrid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.colgrid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.contactgrid{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.bento,.bento-cols,.statsbento{grid-template-columns:repeat(4,minmax(0,1fr))}
+.product,.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fgrid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+.grid>*,.whygrid>*,.colgrid>*,.contactgrid>*,.bento>*,.bento-cols>*,.statsbento>*,.product>*,.about>*,.fgrid>*{min-width:0}
+.btn,.chip,.hchips span{max-width:100%;white-space:normal;overflow-wrap:break-word}
+.hbtns,.hchips,.chips,.sizes{max-width:100%;flex-wrap:wrap}
+.nav>*{min-width:0}
+.brand{flex:0 1 auto;overflow:hidden}
+#cartDrawer{max-width:100%;visibility:hidden;transition:transform .3s,visibility 0s linear .3s}
+#cartDrawer.open{visibility:visible;transition:transform .3s}
+@media(max-width:980px){
+ .bento,.bento-cols,.statsbento{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+ .hero,.product,.about{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid .card.reveal:nth-child(4n+2),.grid .card.reveal:nth-child(4n+4){transform:translateY(34px) scale(.982)}
+}
+@media(max-width:640px){
+ .herotext h1{font-size:clamp(2.55rem,14.5vw,3.8rem)}
+ .pagehead h1{font-size:clamp(2.15rem,12vw,3rem)}
+ .shead h2,.why h2,.banner h2,.cta h2,.about h2{font-size:clamp(1.9rem,10vw,2.6rem)}
+ .btn{padding:13px 20px}
+ .hbtns .btn{flex:1 1 auto}
+ .searchbtn,.cartbtn{padding-inline:12px}
+}
+@media(max-width:420px){
+ .bento{grid-template-columns:minmax(0,1fr)}
+ .statsbento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .brand{font-size:1.05rem}
+}
