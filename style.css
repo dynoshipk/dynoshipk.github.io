@@ -695,3 +695,57 @@ img,video,svg,iframe{max-width:100%}
  .nav nav.mainnav.open a:nth-child(6){animation-delay:.25s}
 }
 @keyframes menuRowIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+
+/* ===== WhatsApp floating popup — premium glass green ===== */
+.wafloat{
+ right:calc(18px + env(safe-area-inset-right,0px));
+ bottom:calc(18px + env(safe-area-inset-bottom,0px));
+ z-index:80; /* below cart overlay(90)/drawer(100): never covers checkout */
+ width:auto;min-width:58px;height:58px;padding:0 15px;border-radius:999px;
+ font-size:0;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(255,255,255,.38);
+ background:
+  radial-gradient(circle at calc(100% - 13px) 13px,#5eead4 0 4.5px,#052e16 5.5px 7px,transparent 7.5px),
+  linear-gradient(145deg,rgba(74,222,128,.92),rgba(22,163,74,.88) 55%,rgba(21,128,61,.92));
+ backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);
+ box-shadow:0 16px 38px rgba(22,163,74,.42),0 6px 18px rgba(0,0,0,.45),
+  inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(5,46,22,.28);
+ animation:waLevitate 4.6s ease-in-out infinite alternate,waPulse 2.8s ease-out infinite;
+ transition:transform .22s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s}
+.wafloat::before{content:"";flex:none;width:31px;height:31px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2z'/%3E%3Cpath fill='%23128c4a' transform='translate(4.7 4.7) scale(.61)' d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+ filter:drop-shadow(0 2px 5px rgba(5,46,22,.45))}
+.wafloat::after{content:"Chat on WhatsApp";flex:none;white-space:nowrap;overflow:hidden;
+ max-width:0;opacity:0;margin-left:0;font-size:.92rem;font-weight:800;letter-spacing:.01em;
+ text-shadow:0 1px 6px rgba(5,46,22,.5);
+ transition:max-width .45s cubic-bezier(.2,.9,.25,1),opacity .3s,margin-left .45s}
+@media(hover:hover) and (pointer:fine){
+ .wafloat:hover,.wafloat:focus-visible{animation:none;transform:translateY(-3px) scale(1.03);
+  box-shadow:0 22px 46px rgba(22,163,74,.55),0 8px 22px rgba(0,0,0,.5),
+   inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 16px rgba(5,46,22,.28)}
+ .wafloat:hover::after,.wafloat:focus-visible::after{max-width:170px;opacity:1;margin-left:10px}
+}
+@media(hover:none){
+ .wafloat::after{animation:waPeek 14s ease-in-out infinite}
+}
+.wafloat:active{animation:none;transform:scale(.92,.88)}
+.wafloat:focus-visible{outline:3px solid rgba(94,234,212,.85);outline-offset:3px}
+@keyframes waLevitate{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes waPulse{
+ 0%{box-shadow:0 16px 38px rgba(22,163,74,.42),0 0 0 0 rgba(74,222,128,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(5,46,22,.28)}
+ 70%{box-shadow:0 16px 38px rgba(22,163,74,.42),0 0 0 17px rgba(74,222,128,0),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(5,46,22,.28)}
+ 100%{box-shadow:0 16px 38px rgba(22,163,74,.42),0 0 0 0 rgba(74,222,128,0),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(5,46,22,.28)}}
+@keyframes waPeek{
+ 0%,68%,100%{max-width:0;opacity:0;margin-left:0}
+ 74%,90%{max-width:170px;opacity:1;margin-left:10px}}
+@media(max-width:640px){
+ .wafloat{min-width:54px;height:54px;padding:0 13px;
+  right:calc(14px + env(safe-area-inset-right,0px));
+  bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ .wafloat::before{width:29px;height:29px}
+ .wafloat::after{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .wafloat,.wafloat::after{animation:none!important}
+ .wafloat:hover,.wafloat:active{transform:none}
+}
