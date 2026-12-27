@@ -29,20 +29,21 @@ document.querySelectorAll(".size").forEach(b=>b.onclick=()=>{document.querySelec
 function toggleMenu(){const nav=document.getElementById("mainNav"),btn=document.getElementById("menuBtn");const open=nav.classList.toggle("open");btn.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close menu":"Open menu")}
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNav");if(nav.classList.contains("open"))toggleMenu()}));
 function toggleSearch(){const bar=document.getElementById("searchBar"),btn=document.getElementById("searchBtn");const open=bar.hidden;bar.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)document.getElementById("searchInput").focus()}
-const chips=document.querySelectorAll(".chip");
+const chips=document.querySelectorAll(".chip[data-filter]");
 function shopCards(){return document.querySelectorAll("#shopGrid .card")}
 function setCount(n,label){const sc=document.getElementById("shopCount");if(sc)sc.textContent=n+" design"+(n===1?"":"s")+label;
  const nr=document.getElementById("noResults");if(nr)nr.hidden=n>0}
 function hideSearchBar(){const sr=document.getElementById("searchResults");if(sr)sr.hidden=true}
-function applyFilter(f){let n=0;shopCards().forEach(c=>{const show=f==="All"||c.dataset.series===f;c.style.display=show?"":"none";if(show)n++});
+function setHeading(t){const h=document.getElementById("shopHeading");if(h)h.textContent=t}
+function applyFilter(f){if(!f||![...chips].some(c=>c.dataset.filter===f))f="All";let n=0;shopCards().forEach(c=>{const show=f==="All"||c.dataset.series===f;c.style.display=show?"":"none";if(show)n++});
  chips.forEach(c=>c.classList.toggle("sel",c.dataset.filter===f));hideSearchBar();
- setCount(n,f==="All"?"":" — "+f)}
+ setCount(n,f==="All"?"":" — "+f);setHeading(f==="All"?"ALL 30 DESIGNS":f.toUpperCase()+" — "+n+" DESIGN"+(n===1?"":"S"))}
 function applySearch(q){const term=q.trim().toLowerCase();let n=0;
  shopCards().forEach(c=>{const show=(c.dataset.search||"").includes(term);c.style.display=show?"":"none";if(show)n++});
  chips.forEach(c=>c.classList.remove("sel"));
  const sr=document.getElementById("searchResults");if(sr){sr.hidden=false;
   document.getElementById("searchResultsText").textContent='Results for "'+q.trim()+'"';}
- setCount(n,' matching "'+q.trim()+'"')}
+ setCount(n,' matching "'+q.trim()+'"');setHeading(n?"SEARCH — "+n+" DESIGN"+(n===1?"":"S"):"NO DESIGNS FOUND")}
 function clearSearch(){history.replaceState(null,"","/shop/");applyFilter("All")}
 chips.forEach(c=>c.onclick=()=>{if(new URLSearchParams(location.search).get("q"))history.replaceState(null,"","/shop/");applyFilter(c.dataset.filter)});
 if(chips.length){const params=new URLSearchParams(location.search);const q=params.get("q"),series=params.get("series");

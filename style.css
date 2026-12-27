@@ -762,3 +762,39 @@ html{transform:none!important;filter:none!important;will-change:auto!important}
 @media(max-width:640px){.wafloat{right:calc(14px + env(safe-area-inset-right,0px))!important;
  bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
 @media(prefers-reduced-motion:reduce){.wafloat{animation:none!important}}
+
+/* ===== Audit fixes (2026-12-28) ===== */
+/* Collection cards: image fully clear, only bottom gradient strip (no blur wash) */
+.col img{opacity:1!important;filter:none!important}
+.col::after{height:36%!important;background:linear-gradient(180deg,transparent,rgba(5,5,8,.55) 55%,rgba(5,5,8,.92))!important}
+.col div{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ -webkit-mask-image:none!important;mask-image:none!important;
+ background:linear-gradient(180deg,transparent,rgba(5,5,8,.72))!important;
+ padding:34px 18px 16px!important}
+/* WhatsApp float: immediate, no entrance delay; footer clearance */
+body{animation:none!important}
+.wafloat{opacity:1!important;visibility:visible!important}
+footer{padding-bottom:104px}
+@media(max-width:640px){footer{padding-bottom:96px}}
+/* Menu arrows/icons not clipped */
+@media(max-width:860px){
+ .nav nav.mainnav{overflow:visible;padding:14px 16px}
+ .nav nav.mainnav a{box-sizing:border-box;padding:13px 18px}
+ .nav nav.mainnav a:hover,.nav nav.mainnav a:focus-visible,.nav nav.mainnav a:active{transform:translateX(3px)}
+ .nav nav.mainnav a::after{flex:none;padding-right:2px}
+ .nav nav.mainnav a::before{flex:none}
+}
+/* Card text wrap: COD stays together, T-Shirt not broken */
+.cbody h3{overflow-wrap:normal;word-break:normal;hyphens:none}
+.cbody .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.cbody .price small{white-space:nowrap}
+/* Product badge clear of sticky header */
+.product{scroll-margin-top:120px}
+.pimg{scroll-margin-top:120px}
+@media(max-width:860px){.product{padding-top:18px}.pimg .tag{top:14px;left:14px}}
+/* WhatsApp order button padding mobile */
+@media(max-width:640px){
+ .pbtns{gap:10px}
+ .pbtns .btn{flex:1 1 100%;padding:15px 18px;text-align:center}
+ .searchbar input{font-size:.92rem;padding:12px 16px}
+}
