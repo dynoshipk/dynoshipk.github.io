@@ -17,7 +17,7 @@ function removeItem(i){cart.splice(i,1);save()}
 function renderCart(){document.getElementById("cartCount").textContent=cartTotalQty();
  const box=document.getElementById("cartItems");
  if(!cart.length){box.innerHTML='<p class="cempty">Your cart is empty.<br><a href="/shop/">Shop the drop →</a></p>'}
- else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img src="${p.img}" alt=""><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button type="button" onclick="setQty(${idx},-1)" aria-label="Decrease quantity" ${i.qty<=1?"disabled":""}>−</button><span class="cqtyval" aria-live="polite">${i.qty}</span><button type="button" onclick="setQty(${idx},1)" aria-label="Increase quantity" ${i.qty>=10?"disabled":""}>+</button><span class="cline">Rs ${(p.price*i.qty).toLocaleString()}</span><button type="button" class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
+ else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img decoding="async" src="${p.img}" alt=""><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button type="button" onclick="setQty(${idx},-1)" aria-label="Decrease quantity" ${i.qty<=1?"disabled":""}>−</button><span class="cqtyval" aria-live="polite">${i.qty}</span><button type="button" onclick="setQty(${idx},1)" aria-label="Increase quantity" ${i.qty>=10?"disabled":""}>+</button><span class="cline">Rs ${(p.price*i.qty).toLocaleString()}</span><button type="button" class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
  document.getElementById("cartTotal").textContent="Rs "+cartTotal().toLocaleString()}
 function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show")}
 function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show")}
@@ -71,8 +71,8 @@ if(!REDUCED&&window.matchMedia("(pointer:fine)").matches){
   el.addEventListener("pointerleave",()=>{el.classList.remove("tilting");el.style.removeProperty("--rx");el.style.removeProperty("--ry")});
  });
 }
-/* subtle parallax (rAF, transform only) */
-if(!REDUCED){
+/* subtle parallax: desktop fine-pointer only (mobile scroll stays free) */
+if(!REDUCED&&window.matchMedia("(min-width:861px) and (pointer:fine)").matches){
  const px=[...document.querySelectorAll("[data-parallax]")];let ticking=false;
  const run=()=>{ticking=false;const vh=window.innerHeight;
   px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
@@ -125,6 +125,7 @@ function copyLink(btn,url){const done=()=>{const old=btn.textContent;btn.textCon
  root.addEventListener("focusin",()=>{paused=true;stop()});
  root.addEventListener("focusout",()=>{paused=false;start()});
  document.addEventListener("visibilitychange",start);
+ if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>{paused=!e.isIntersecting;e.isIntersecting?start():stop()}),{threshold:.05}).observe(root)}
  root.addEventListener("pointerdown",e=>{startX=e.clientX;swiped=false;paused=true;stop()},{passive:true});
  root.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;
   if(Math.abs(dx)>42){swiped=true;dx<0?next():prev()}paused=false;start()},{passive:true});

@@ -943,3 +943,33 @@ a.hcar-poster{display:block;text-decoration:none;color:var(--ink)}
 #heroCarousel .hcar-caption{position:absolute!important}
 #heroCarousel .hcar-arrow,#heroCarousel .hcar-dots{position:absolute!important}
 @media(prefers-reduced-motion:reduce){#heroCarousel .hcar-track{transition:none!important}}
+
+/* ===== Scroll performance (2026-12-28): mobile rok-rok fix =====
+   Backdrop blur on dozens of cards + animated aurora/blobs repainted
+   every scroll frame on phone GPU. Mobile: blur only header/menu/cart,
+   cards solid glass-look rgba, aurora static, blobs off, cheap shadows. */
+@media(max-width:860px){
+ .card,.whyitem,.ccard,.faq,.stat,.gcard,.chip,.size,.qty,.hchips span,.btn.ghost,.tag,.brandlockup,.fgrid>div:last-child a,.floatbadge,.hcar-arrow{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .card,.whyitem,.ccard,.faq,.stat,.gcard{
+  background:linear-gradient(145deg,rgba(28,28,36,.92),rgba(16,16,22,.94));
+  box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10)}
+ .chip,.size,.qty,.hchips span{background:rgba(26,26,34,.90);box-shadow:0 6px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.10)}
+ .btn,.searchbtn,.cartbtn,.menubtn{box-shadow:0 8px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16)}
+ .searchbtn,.cartbtn,.menubtn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(24,24,32,.88)}
+ .nav{backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);background:rgba(10,10,14,.72)}
+ .nav nav.mainnav{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);background:rgba(12,12,17,.86)}
+ #cartDrawer{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
+ #cartOverlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ footer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(9,9,13,.92);box-shadow:none}
+ .ambient .aurora{animation:none;will-change:auto;filter:blur(24px) saturate(125%);opacity:.85}
+ .ambient .blob{display:none}
+ .topbar,.marquee{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none}
+ .topbar-track,.marquee-track{will-change:auto}
+ .card::before,.ccard::before,.whyitem::before,.stat::before,.col::before{display:none}
+ .reveal,.grid .card.reveal{transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+ .skel::after{animation-duration:2.2s}
+ .wafloat{box-shadow:0 10px 26px rgba(0,0,0,.45)}
+ section.wrap,section.banner,footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
+ .herotext,section.hero{content-visibility:visible}
+}
