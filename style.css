@@ -156,3 +156,5 @@ footer{background:#060609;border-top:1px solid var(--line);margin-top:40px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
  .wrap{padding:48px 16px}
 }
+
+.brand{display:inline-flex;align-items:center;gap:.45rem}.brandicon{height:38px;width:auto}.footlockup{width:190px;max-width:80%;height:auto;margin-bottom:.6rem}.brandlockup{object-fit:contain!important;background:#0f0f12;padding:1.2rem}
