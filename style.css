@@ -931,3 +931,15 @@ a.hcar-poster{display:block;text-decoration:none;color:var(--ink)}
 .hcar-contain img{object-fit:contain;object-position:72% center;transform:none}
 .hcar-contain:hover img{transform:scale(1.02)}
 @media(max-width:640px){.hcar-contain img{object-position:82% center}}
+
+/* ===== Carousel robust layer (2026-12-28): ID specificity + !important
+   layout so no earlier/later layer or stale partial CSS can stack slides.
+   Root cause of stacked slides: unversioned /style.css was cached on
+   phone while new index.html loaded — carousel rules never arrived.
+   Fixed with ?v= cache-bust + inline critical CSS on home. ===== */
+#heroCarousel{position:relative!important;width:100%!important;max-width:none!important;margin:0!important;overflow:hidden!important}
+#heroCarousel .hcar-track{display:flex!important;flex-wrap:nowrap!important;width:100%!important;transition:transform .65s cubic-bezier(.22,.8,.24,1)}
+#heroCarousel .hcar-slide{position:relative!important;flex:0 0 100%!important;min-width:100%!important;width:100%!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+#heroCarousel .hcar-caption{position:absolute!important}
+#heroCarousel .hcar-arrow,#heroCarousel .hcar-dots{position:absolute!important}
+@media(prefers-reduced-motion:reduce){#heroCarousel .hcar-track{transition:none!important}}
