@@ -1,42 +1,47 @@
 # DYNOSHI
 
-Premium made-to-order anime T-shirts since 2024, Lahore, Pakistan. 220 GSM premium cotton, oversized streetwear fit, every design Rs 1,999, sizes S-XXL, delivery in 1-2 working days, cash on delivery nationwide. Tagline: Wear your arc. One brand, many usernames: dynoshi / dynoshipk / dynoshi_pk / dynoshi.pk / dynoshistudio are all DYNOSHI. Google: DYNOSHI T-shirt store, Lahore, rated 5.0 on Google (2 reviews), 158 customer interactions, open 24 hours.
+> Premium made-to-order anime T-shirts since 2024, Lahore, Pakistan. 220 GSM premium cotton, oversized streetwear fit, every design Rs 1,999, sizes S-XXL, delivery in 1-2 working days, cash on delivery nationwide. Tagline: Wear your arc.
 
-- Shop: https://dynoshipk.github.io/shop/
-- Studio (RIFTBOUND manga, Chapter 1 free on Webtoon): https://dynoshipk.github.io/studio/
-- Founder: Syed Haider Ali Shah Bukhari (Shaw), founder of DYNOSHI, DYNOSHI STUDIO and ShawDrafts (https://shawdrafts.github.io), creator of RIFTBOUND
-- About: https://dynoshipk.github.io/about/
-- FAQ: https://dynoshipk.github.io/faq/
-- Contact: https://dynoshipk.github.io/contact/ (WhatsApp orders, Instagram @dynoshi_pk, Facebook facebook.com/dynoshi, TikTok @dynoshi_pk (https://www.tiktok.com/@dynoshi_pk), Studio @dynoshi_studio, Webtoon RIFTBOUND, support@dynoshi.pk)
+One brand, many usernames: dynoshi / dynoshipk / dynoshi_pk / dynoshi.pk / dynoshistudio are all DYNOSHI. Google: DYNOSHI T-shirt store, Lahore, rated 5.0 on Google (2 reviews), 158 customer interactions, open 24 hours. Founder: Syed Haider Ali Shah Bukhari (Shaw), founder of DYNOSHI, DYNOSHI STUDIO and ShawDrafts, creator of RIFTBOUND.
+
+## Pages
+
+- [Shop all 30 designs](https://dynoshipk.github.io/shop/): every design Rs 1,999, filter by series
+- [DYNOSHI Studio and RIFTBOUND](https://dynoshipk.github.io/studio/): original manga, Chapter 1 free on Webtoon
+- [About DYNOSHI and founder](https://dynoshipk.github.io/about/)
+- [FAQ: ordering, COD, sizes, delivery](https://dynoshipk.github.io/faq/)
+- [Contact DYNOSHI](https://dynoshipk.github.io/contact/): WhatsApp orders, Instagram @dynoshi_pk, Facebook, TikTok @dynoshi_pk, support@dynoshi.pk
+- [ShawDrafts](https://shawdrafts.github.io): founder digital services studio
 
 ## Products (30, all Rs 1,999)
-- Son Goku — Blue Aura Edition Oversized T-Shirt (Dragon Ball): https://dynoshipk.github.io/product/t-shirt/
-- Attack on Titan — Oversized Anime T-Shirt (Attack on Titan): https://dynoshipk.github.io/product/attack-on-titan-oversized-anime-t-shirt/
-- Hinata Hyuga — Byakugan Princess Oversized T-Shirt (Naruto): https://dynoshipk.github.io/product/hinata-hyuga-byakugan-princess-oversized-anime-t-shirt/
-- Itachi Uchiha — Akatsuki Oversized T-Shirt (Naruto): https://dynoshipk.github.io/product/itachi-uchiha-akatsuki-oversized-anime-t-shirt/
-- Tanjiro Kamado — Demon Slayer Oversized T-Shirt (Demon Slayer): https://dynoshipk.github.io/product/tanjiro-kamado-demon-slayer-oversized-anime-t-shirt/
-- Rudeus Greyrat — Mushoku Tensei Oversized T-Shirt (Mushoku Tensei): https://dynoshipk.github.io/product/rudeus-greyrat-mushoku-tensei-oversized-anime-t-shirt/
-- Sung Jin-Woo — Solo Leveling Oversized T-Shirt (Solo Leveling): https://dynoshipk.github.io/product/sung-jin-woo-solo-leveling-oversized-anime-t-shirt/
-- Naruto Uzumaki — White Oversized T-Shirt (Naruto): https://dynoshipk.github.io/product/naruto-uzumaki-white-oversized-anime-t-shirt/
-- Naruto Uzumaki — Black Oversized T-Shirt (Naruto): https://dynoshipk.github.io/product/naruto-uzumaki-black-oversized-anime-t-shirt/
-- Naruto Uzumaki — Premium Cotton T-Shirt (Naruto): https://dynoshipk.github.io/product/naruto-uzumaki-premium-cotton-anime-t-shirt/
-- Madara Uchiha — 'The World Shall Know Pain' Black Tee (Naruto): https://dynoshipk.github.io/product/madara-uchiha-the-world-shall-know-pain-black-tee/
-- Sasuke Uchiha — Blue Crest Black Tee (Naruto): https://dynoshipk.github.io/product/sasuke-uchiha-blue-crest-black-tee/
-- Son Goku — Ultra Instinct White Ink Black Tee (Dragon Ball): https://dynoshipk.github.io/product/son-goku-ultra-instinct-white-ink-black-tee/
-- Vegeta — Prince of Saiyans Purple Aura Black Tee (Dragon Ball): https://dynoshipk.github.io/product/vegeta-prince-of-saiyans-purple-aura-black-tee/
-- Kakashi Hatake — Copy Ninja Mono Black Tee (Naruto): https://dynoshipk.github.io/product/kakashi-hatake-copy-ninja-mono-black-tee/
-- Pain Nagato — Akatsuki 'Path to Peace' Black Tee (Naruto): https://dynoshipk.github.io/product/pain-nagato-akatsuki-path-to-peace-black-tee/
-- Jiraiya — Legendary Sannin Black Tee (Naruto): https://dynoshipk.github.io/product/jiraiya-legendary-sannin-black-tee/
-- Minato Namikaze — Fourth Hokage Black Tee (Naruto): https://dynoshipk.github.io/product/minato-namikaze-fourth-hokage-black-tee/
-- Obito Uchiha — Ghost of Konoha White Tee (Naruto): https://dynoshipk.github.io/product/obito-uchiha-ghost-of-konoha-white-tee/
-- Satoru Gojo — Limitless Purple White Tee (Jujutsu Kaisen): https://dynoshipk.github.io/product/satoru-gojo-limitless-purple-white-tee/
-- Power — Premium Oversized Anime T-Shirt (Chainsaw Man): https://dynoshipk.github.io/product/power-premium-oversized-anime-t-shirt/
-- Denji — Premium Oversized Anime T-Shirt (Chainsaw Man): https://dynoshipk.github.io/product/denji-premium-oversized-anime-t-shirt/
-- Zenitsu Agatsuma — Premium Oversized Anime T-Shirt (Demon Slayer): https://dynoshipk.github.io/product/zenitsu-agatsuma-premium-oversized-anime-t-shirt/
-- Yuta Okkotsu — Premium Oversized Anime T-Shirt (Jujutsu Kaisen): https://dynoshipk.github.io/product/yuta-okkotsu-premium-oversized-anime-t-shirt/
-- Kael — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-kael-tee/
-- Mira — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-mira-tee/
-- Soren — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-soren-tee/
-- Ren — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-ren-tee/
-- Tovan — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-tovan-tee/
-- Eira — RIFTBOUND Original Character Tee (RIFTBOUND): https://dynoshipk.github.io/product/riftbound-eira-tee/
+
+- [Son Goku — Blue Aura Edition Oversized T-Shirt](https://dynoshipk.github.io/product/t-shirt/): Dragon Ball, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Attack on Titan — Oversized Anime T-Shirt](https://dynoshipk.github.io/product/attack-on-titan-oversized-anime-t-shirt/): Attack on Titan, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Hinata Hyuga — Byakugan Princess Oversized T-Shirt](https://dynoshipk.github.io/product/hinata-hyuga-byakugan-princess-oversized-anime-t-shirt/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Itachi Uchiha — Akatsuki Oversized T-Shirt](https://dynoshipk.github.io/product/itachi-uchiha-akatsuki-oversized-anime-t-shirt/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Tanjiro Kamado — Demon Slayer Oversized T-Shirt](https://dynoshipk.github.io/product/tanjiro-kamado-demon-slayer-oversized-anime-t-shirt/): Demon Slayer, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Rudeus Greyrat — Mushoku Tensei Oversized T-Shirt](https://dynoshipk.github.io/product/rudeus-greyrat-mushoku-tensei-oversized-anime-t-shirt/): Mushoku Tensei, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Sung Jin-Woo — Solo Leveling Oversized T-Shirt](https://dynoshipk.github.io/product/sung-jin-woo-solo-leveling-oversized-anime-t-shirt/): Solo Leveling, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Naruto Uzumaki — White Oversized T-Shirt](https://dynoshipk.github.io/product/naruto-uzumaki-white-oversized-anime-t-shirt/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Naruto Uzumaki — Black Oversized T-Shirt](https://dynoshipk.github.io/product/naruto-uzumaki-black-oversized-anime-t-shirt/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Naruto Uzumaki — Premium Cotton T-Shirt](https://dynoshipk.github.io/product/naruto-uzumaki-premium-cotton-anime-t-shirt/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Madara Uchiha — 'The World Shall Know Pain' Black Tee](https://dynoshipk.github.io/product/madara-uchiha-the-world-shall-know-pain-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Sasuke Uchiha — Blue Crest Black Tee](https://dynoshipk.github.io/product/sasuke-uchiha-blue-crest-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Son Goku — Ultra Instinct White Ink Black Tee](https://dynoshipk.github.io/product/son-goku-ultra-instinct-white-ink-black-tee/): Dragon Ball, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Vegeta — Prince of Saiyans Purple Aura Black Tee](https://dynoshipk.github.io/product/vegeta-prince-of-saiyans-purple-aura-black-tee/): Dragon Ball, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Kakashi Hatake — Copy Ninja Mono Black Tee](https://dynoshipk.github.io/product/kakashi-hatake-copy-ninja-mono-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Pain Nagato — Akatsuki 'Path to Peace' Black Tee](https://dynoshipk.github.io/product/pain-nagato-akatsuki-path-to-peace-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Jiraiya — Legendary Sannin Black Tee](https://dynoshipk.github.io/product/jiraiya-legendary-sannin-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Minato Namikaze — Fourth Hokage Black Tee](https://dynoshipk.github.io/product/minato-namikaze-fourth-hokage-black-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Obito Uchiha — Ghost of Konoha White Tee](https://dynoshipk.github.io/product/obito-uchiha-ghost-of-konoha-white-tee/): Naruto, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Satoru Gojo — Limitless Purple White Tee](https://dynoshipk.github.io/product/satoru-gojo-limitless-purple-white-tee/): Jujutsu Kaisen, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Power — Premium Oversized Anime T-Shirt](https://dynoshipk.github.io/product/power-premium-oversized-anime-t-shirt/): Chainsaw Man, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Denji — Premium Oversized Anime T-Shirt](https://dynoshipk.github.io/product/denji-premium-oversized-anime-t-shirt/): Chainsaw Man, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Zenitsu Agatsuma — Premium Oversized Anime T-Shirt](https://dynoshipk.github.io/product/zenitsu-agatsuma-premium-oversized-anime-t-shirt/): Demon Slayer, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Yuta Okkotsu — Premium Oversized Anime T-Shirt](https://dynoshipk.github.io/product/yuta-okkotsu-premium-oversized-anime-t-shirt/): Jujutsu Kaisen, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Kael — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-kael-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Mira — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-mira-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Soren — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-soren-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Ren — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-ren-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Tovan — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-tovan-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan
+- [Eira — RIFTBOUND Original Character Tee](https://dynoshipk.github.io/product/riftbound-eira-tee/): RIFTBOUND, Rs 1,999, sizes S-XXL, COD Pakistan

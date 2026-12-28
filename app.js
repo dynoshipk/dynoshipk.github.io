@@ -17,15 +17,16 @@ function removeItem(i){cart.splice(i,1);save()}
 function renderCart(){document.getElementById("cartCount").textContent=cartTotalQty();
  const box=document.getElementById("cartItems");
  if(!cart.length){box.innerHTML='<p class="cempty">Your cart is empty.<br><a href="/shop/">Shop the drop →</a></p>'}
- else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img decoding="async" src="${p.img}" alt=""><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button type="button" onclick="setQty(${idx},-1)" aria-label="Decrease quantity" ${i.qty<=1?"disabled":""}>−</button><span class="cqtyval" aria-live="polite">${i.qty}</span><button type="button" onclick="setQty(${idx},1)" aria-label="Increase quantity" ${i.qty>=10?"disabled":""}>+</button><span class="cline">Rs ${(p.price*i.qty).toLocaleString()}</span><button type="button" class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
+ else box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.slug];return `<div class="citem"><img decoding="async" src="${p.img}" alt="${p.name}"><div><b>${p.name}</b><span>Size ${i.size} • Rs ${p.price.toLocaleString()}</span><div class="cqty"><button type="button" onclick="setQty(${idx},-1)" aria-label="Decrease quantity" ${i.qty<=1?"disabled":""}>−</button><span class="cqtyval" aria-live="polite">${i.qty}</span><button type="button" onclick="setQty(${idx},1)" aria-label="Increase quantity" ${i.qty>=10?"disabled":""}>+</button><span class="cline">Rs ${(p.price*i.qty).toLocaleString()}</span><button type="button" class="crm" onclick="removeItem(${idx})">Remove</button></div></div></div>`}).join("");
  document.getElementById("cartTotal").textContent="Rs "+cartTotal().toLocaleString()}
-function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("show")}
-function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show")}
+let lastFocus=null;function openCart(){const d=document.getElementById("cartDrawer");lastFocus=document.activeElement;d.classList.add("open");d.removeAttribute("inert");d.setAttribute("aria-hidden","false");document.getElementById("cartOverlay").classList.add("show");const b=document.getElementById("cartBtn");if(b)b.setAttribute("aria-expanded","true");const c=document.getElementById("cartClose");if(c)c.focus()}
+function closeCart(){const d=document.getElementById("cartDrawer");if(!d.classList.contains("open"))return;d.classList.remove("open");d.setAttribute("inert","");d.setAttribute("aria-hidden","true");document.getElementById("cartOverlay").classList.remove("show");const b=document.getElementById("cartBtn");if(b)b.setAttribute("aria-expanded","false");if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function checkoutWA(){if(!cart.length){alert("Your cart is empty.");return}
  const lines=cart.map(i=>{const p=PRODUCTS[i.slug];return `• ${p.name} — Size ${i.size} × ${i.qty} = Rs ${(p.price*i.qty).toLocaleString()}`});
  const msg=`Assalamualaikum! I want to order from DYNOSHI:\n\n${lines.join("\n")}\n\nTotal: Rs ${cartTotal().toLocaleString()} (COD)\nName:\nCity:\nAddress:`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
-document.querySelectorAll(".size").forEach(b=>b.onclick=()=>{document.querySelectorAll(".size").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();const nav=document.getElementById("mainNav");if(nav&&nav.classList.contains("open"))toggleMenu();const bar=document.getElementById("searchBar");if(bar&&!bar.hidden)toggleSearch()}});
+document.querySelectorAll(".size").forEach(b=>b.onclick=()=>{document.querySelectorAll(".size").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false")});b.classList.add("sel");b.setAttribute("aria-pressed","true")});
 function toggleMenu(){const nav=document.getElementById("mainNav"),btn=document.getElementById("menuBtn");const open=nav.classList.toggle("open");btn.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Close menu":"Open menu")}
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{const nav=document.getElementById("mainNav");if(nav.classList.contains("open"))toggleMenu()}));
 function toggleSearch(){const bar=document.getElementById("searchBar"),btn=document.getElementById("searchBtn");const open=bar.hidden;bar.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)document.getElementById("searchInput").focus()}
@@ -36,11 +37,11 @@ function setCount(n,label){const sc=document.getElementById("shopCount");if(sc)s
 function hideSearchBar(){const sr=document.getElementById("searchResults");if(sr)sr.hidden=true}
 function setHeading(t){const h=document.getElementById("shopHeading");if(h)h.textContent=t}
 function applyFilter(f){if(!f||![...chips].some(c=>c.dataset.filter===f))f="All";let n=0;shopCards().forEach(c=>{const show=f==="All"||c.dataset.series===f;c.style.display=show?"":"none";if(show)n++});
- chips.forEach(c=>c.classList.toggle("sel",c.dataset.filter===f));hideSearchBar();
+ chips.forEach(c=>{const on=c.dataset.filter===f;c.classList.toggle("sel",on);c.setAttribute("aria-pressed",on?"true":"false")});hideSearchBar();
  setCount(n,f==="All"?"":" — "+f);setHeading(f==="All"?"ALL 30 DESIGNS":f.toUpperCase()+" — "+n+" DESIGN"+(n===1?"":"S"))}
 function applySearch(q){const term=q.trim().toLowerCase();let n=0;
  shopCards().forEach(c=>{const show=(c.dataset.search||"").includes(term);c.style.display=show?"":"none";if(show)n++});
- chips.forEach(c=>c.classList.remove("sel"));
+ chips.forEach(c=>{c.classList.remove("sel");c.setAttribute("aria-pressed","false")});
  const sr=document.getElementById("searchResults");if(sr){sr.hidden=false;
   document.getElementById("searchResultsText").textContent='Results for "'+q.trim()+'"';}
  setCount(n,' matching "'+q.trim()+'"');setHeading(n?"SEARCH — "+n+" DESIGN"+(n===1?"":"S"):"NO DESIGNS FOUND")}
@@ -103,13 +104,13 @@ function copyLink(btn,url){const done=()=>{const old=btn.textContent;btn.textCon
  const track=document.getElementById("hcarTrack"),dotsBox=document.getElementById("hcarDots");
  const slides=[...track.children],N=slides.length;if(N<2)return;
  const clone=slides[0].cloneNode(true);clone.setAttribute("aria-hidden","true");
- clone.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1);track.appendChild(clone);
+ clone.querySelectorAll("a,button").forEach(a=>a.tabIndex=-1);clone.setAttribute("inert","");track.appendChild(clone);
  let i=0,timer=null,paused=false,startX=null,swiped=false;
  const dots=slides.map((_,k)=>{const d=document.createElement("button");d.type="button";d.className="hcar-dot";
   d.setAttribute("aria-label","Go to poster "+(k+1)+" of "+N);d.onclick=()=>{go(k);restart()};dotsBox.appendChild(d);return d});
- function paint(){dots.forEach((d,k)=>{d.classList.toggle("on",k===i%N);d.setAttribute("aria-current",k===i%N?"true":"false")});
+ function paint(){dots.forEach((d,k)=>{d.classList.toggle("on",k===i%N);if(k===i%N)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});
   slides.forEach((sl,k)=>{const on=k===i%N;sl.setAttribute("aria-hidden",on?"false":"true");
-   sl.querySelectorAll("a,button").forEach(a=>a.tabIndex=on?0:-1)})}
+   sl.querySelectorAll("a,button").forEach(a=>a.tabIndex=on?0:-1);if(on)sl.removeAttribute("inert");else sl.setAttribute("inert","")})}
  function go(k,anim=true){i=k;track.style.transition=anim&&!REDUCED?"transform .65s cubic-bezier(.22,.8,.24,1)":"none";
   track.style.transform="translateX(-"+(i*100)+"%)";paint()}
  function next(){if(i>=N)return;go(i+1);

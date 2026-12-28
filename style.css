@@ -973,3 +973,60 @@ a.hcar-poster{display:block;text-decoration:none;color:var(--ink)}
  section.wrap,section.banner,footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
  .herotext,section.hero{content-visibility:visible}
 }
+
+/* ===== Accessibility + PageSpeed (2026-12-28): 79 -> 95+ target =====
+   Contrast solid gold (gradient-clip text reads as transparent to axe),
+   brighter muted/placeholder, 44px touch targets, visible focus,
+   skip link, heading-level styles for h2 card/footer titles. */
+:root{--mut:rgba(248,243,231,.90)}
+main{display:block}
+.skip{position:fixed;left:14px;top:-70px;z-index:200;background:linear-gradient(120deg,#ffe58a,var(--gold2) 55%,var(--gold));
+ color:#1a1204;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:top .2s}
+.skip:focus{top:14px}
+:focus-visible{outline:3px solid var(--gold2)!important;outline-offset:3px}
+.searchbar input:focus-visible{outline-offset:0}
+.sharepill:focus-visible,.hcar-arrow:focus-visible,.nav nav.mainnav a:focus-visible{outline:3px solid var(--gold2)!important;outline-offset:3px}
+/* solid gold text: contrast-auditable, still premium */
+h1 span,h2 span,.brand span,.price{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold2);-webkit-text-fill-color:var(--gold2)}
+.price small{-webkit-text-fill-color:var(--mut)}
+.kicker,.sharelabel,.gcard .glabel,.gcard .gstars,.ccard b,.fgrid .fhead{color:var(--gold2)}
+.searchbar input::placeholder{color:rgba(248,243,231,.78);opacity:1}
+.tag{background:rgba(5,5,8,.90);color:#fff;font-size:.72rem}
+.col div{background:linear-gradient(180deg,transparent,rgba(5,5,8,.94))!important}
+.col span{color:#ffd76a;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.col h3{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.qty button:disabled,.cqty button:disabled{opacity:.55}
+.wafloat{background:linear-gradient(145deg,#16a34a,#166534)}
+.sharepill.wa:hover,.sharepill.wa:focus-visible{background:linear-gradient(145deg,#16a34a,#14532d);color:#fff}
+/* heading styles after level fixes */
+.ccard h2{font-family:Anton,Impact,sans-serif;font-size:1.7rem;margin:10px 0;line-height:1.15}
+.gcard h2{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.12;margin:4px 0 10px;overflow-wrap:break-word}
+.fgrid .fhead{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;margin-bottom:16px}
+.chead h2{font-family:Anton,Impact,sans-serif;font-size:1.6rem}
+/* 44px touch targets */
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px}
+.searchbtn,.cartbtn,.menubtn{min-height:44px;min-width:44px}
+.chip{min-height:44px;padding:11px 18px}
+.sharepill{min-height:44px;padding:11px 16px}
+.fgrid a{display:flex;align-items:center;min-height:44px;padding:10px 0}
+.fgrid>div:last-child a{display:inline-flex;min-height:44px;padding:10px 14px}
+.fbot a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;padding:10px 2px}
+.cqty button{width:44px;height:44px}
+.cqty .crm{width:auto;min-height:44px;padding:0 14px}
+.chead button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.qty button{width:44px;height:44px}
+.faq summary{min-height:44px;padding:6px 0}
+.hcar-arrow{width:48px;height:48px}
+.hcar-dots{gap:2px;padding:4px 8px}
+.hcar-dot{position:relative;width:28px;height:28px;background:transparent}
+.hcar-dot::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%);
+ border-radius:999px;background:rgba(246,242,231,.55);transition:width .3s,background .3s}
+.hcar-dot.on{width:28px;background:transparent}
+.hcar-dot.on::after{width:26px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+@media(max-width:640px){
+ .hcar-arrow{width:44px;height:44px}
+ .hcar-dots{padding:2px 6px;gap:0}
+ .nav{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.skip,.hcar-dot::after{transition:none}}
