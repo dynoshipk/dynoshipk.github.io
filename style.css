@@ -1030,3 +1030,10 @@ h1 span,h2 span,.brand span,.price{background:none;-webkit-background-clip:initi
  .nav{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.skip,.hcar-dot::after{transition:none}}
+
+/* Policy / size-guide pages (audit P1) */
+.policy h2{font-size:clamp(1.4rem,3vw,2rem);margin:34px 0 10px}
+.policy p{color:var(--mut);line-height:1.75;margin:0 0 14px}
+.policy p b,.policy li b{color:var(--ink)}
+.policy a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.policy .cta{margin-top:44px}
