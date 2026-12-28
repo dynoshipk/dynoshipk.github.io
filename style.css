@@ -1082,3 +1082,14 @@ dialog.lightbox img{display:block;width:100%;max-height:78dvh;object-fit:contain
 .col h3::after{content:"";display:block;width:44px;height:4px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),transparent)}
 .col span{font-size:.92rem!important;font-weight:800!important;letter-spacing:.08em;text-transform:uppercase;color:#ffd76a!important}
 .shead h2,.why h2,.hero-under h1{text-shadow:0 4px 26px rgba(0,0,0,.55);letter-spacing:.03em}
+
+/* Gemini audit trust round (2026-12-28) */
+.optrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sizeguide-link{font-weight:800;font-size:.9rem;color:#ffd76a;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.trustbadges{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px;padding:0}
+.trustbadges li{background:rgba(240,196,76,.07);border:1px solid rgba(240,196,76,.30);border-radius:14px;padding:12px 10px;font-weight:800;font-size:.86rem;color:#fff8e6;text-align:center;line-height:1.25}
+.trustbadges li span{display:block;font-size:1.15rem;color:#f0c44c;margin-bottom:4px}
+.trustbadges li small{display:block;margin-top:4px;font-weight:600;font-size:.72rem;color:rgba(246,242,233,.85)}
+.truststrip{padding-top:18px;padding-bottom:0}
+.trustbadges.wide{grid-template-columns:repeat(4,1fr);margin:0}
+@media(max-width:640px){.trustbadges{grid-template-columns:repeat(3,1fr);gap:7px}.trustbadges li{padding:10px 6px;font-size:.76rem}.trustbadges.wide{grid-template-columns:repeat(2,1fr)}}
