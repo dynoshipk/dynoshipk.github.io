@@ -1037,3 +1037,35 @@ h1 span,h2 span,.brand span,.price{background:none;-webkit-background-clip:initi
 .policy p b,.policy li b{color:var(--ink)}
 .policy a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .policy .cta{margin-top:44px}
+
+/* Round 2: wishlist, recently viewed, lightbox (solid surfaces, no heavy blur) */
+.card{position:relative}
+.wishbtn{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.35rem;line-height:1;
+ color:#f4f1ea;background:rgba(7,7,9,.82);border:1px solid rgba(240,196,76,.45);
+ transition:transform .18s,background .18s,color .18s,border-color .18s}
+.wishbtn:hover{transform:scale(1.08);border-color:var(--gold2)}
+.wishbtn.on{color:#1a1204;background:linear-gradient(145deg,#ffe58a,var(--gold2) 55%,var(--gold));border-color:var(--gold2)}
+.wishbig.on{color:#1a1204;background:linear-gradient(145deg,#ffe58a,var(--gold2) 55%,var(--gold));border-color:var(--gold2)}
+.wishchip #wishCount{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+ padding:0 6px;margin-left:4px;border-radius:999px;background:rgba(240,196,76,.18);color:var(--gold2);font-weight:800}
+.wishchip.sel #wishCount{background:rgba(26,18,4,.22);color:#1a1204}
+.pimgbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.pimgbtn img{display:block;width:100%}
+.zoombadge{position:absolute;right:12px;bottom:12px;padding:7px 13px;border-radius:999px;font-size:.72rem;
+ font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f4f1ea;
+ background:rgba(7,7,9,.82);border:1px solid rgba(240,196,76,.45)}
+dialog.lightbox{border:1px solid rgba(240,196,76,.5);border-radius:22px;padding:14px;max-width:min(94vw,760px);
+ max-height:94dvh;background:#0b0b0f;color:#f4f1ea;box-shadow:0 34px 90px rgba(0,0,0,.7)}
+dialog.lightbox::backdrop{background:rgba(3,3,5,.88)}
+dialog.lightbox img{display:block;width:100%;max-height:78dvh;object-fit:contain;border-radius:14px;background:#141419}
+.lbclose{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;cursor:pointer;
+ font-size:1.05rem;color:#f4f1ea;background:rgba(7,7,9,.88);border:1px solid rgba(240,196,76,.55)}
+.lbclose:hover{border-color:var(--gold2);color:var(--gold2)}
+.lbcap{margin:12px 4px 2px;font-weight:700;text-align:center;color:var(--mut)}
+@media(max-width:640px){
+ .wishbtn{width:44px;height:44px}
+ dialog.lightbox{padding:10px;border-radius:18px}
+ dialog.lightbox img{max-height:74dvh}
+}
+@media(prefers-reduced-motion:reduce){.wishbtn{transition:none}.wishbtn:hover{transform:none}}
